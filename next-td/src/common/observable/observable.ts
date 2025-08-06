@@ -10,13 +10,14 @@ export class Observable<T> {
     public subscribe(callBack: callbackFunction<T>): Subscription {
         this._callbackLookUp[this._currentKey] = callBack;
         // This means this wont work with empty observables come back to this later.
-        if (this._valueSet && this._previousValue != null) {
-            callBack(this._previousValue);
-        }
+        // if (this._valueSet && this._previousValue != null) {
+        //     callBack(this._previousValue);
+        // }
         return new Subscription(this.unsubscribe, this._currentKey++);
     }
 
     public next(value: T): void {
+        this._previousValue = {...value};
         if (!this._valueSet) {
             this._valueSet = true;
         }
@@ -29,6 +30,11 @@ export class Observable<T> {
         const callbackFunction = ((value: T) => mappedObservable.next(mapFunction(value)));
         this._pipeSubscriptions.push(this.subscribe(callbackFunction));
         return mappedObservable;
+    }
+
+    public getCurrentValue(): T {
+        // Change this to be more robust
+        return this._previousValue as T;
     }
 
     private unsubscribe(key: number) {
