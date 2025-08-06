@@ -1,5 +1,5 @@
 "use client";
-import { MenuState } from "@/common/state-manager/state-definitions";
+import { MenuState, PageNameEnum } from "@/common/state-manager/state-definitions";
 import HeaderBar from "./_shared/header-bar/header-bar";
 import { getDefaultState, StateManager } from "@/common/state-manager/state-manager";
 
@@ -13,10 +13,10 @@ export function initializeStateManager(initialState?: MenuState): StateManager {
 }
 
 export default function Home() {
-  const stateManager = initializeStateManager();
   return (
     <main>
-      <HeaderBar stateManager={stateManager}/>
+      <HeaderBar selectedToolBarItem={PageNameEnum.Home}/>
+      {"Home Page"}
        </main>
   );
 }

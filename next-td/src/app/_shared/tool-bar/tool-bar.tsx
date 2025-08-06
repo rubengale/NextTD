@@ -34,11 +34,8 @@ const toolBarDefinitions: ToolBarItemDefinition[] = [
     },
 ]
 
-export default function ToolBar({stateManager}: {stateManager: StateManager}) {
+export default function ToolBar({selectedToolBarItem}: {selectedToolBarItem: PageNameEnum}) {
     // TODO Change this /understand useRedux to trigger a render
-    const [value, setValue] = useState(0);
-    const selectedToolBarItem = stateManager.getValue("selected");
-    stateManager.select("selected").subscribe(() => setValue((v) => v + 1));
     const toolBarContent = toolBarDefinitions.map(item => {
         if (item.name === selectedToolBarItem) {
             item.selected = true;
@@ -46,7 +43,7 @@ export default function ToolBar({stateManager}: {stateManager: StateManager}) {
             item.selected = false;
         }
         return (
-            <ToolBarItem key={item.id} definition={item} stateManager={stateManager} />
+            <ToolBarItem key={item.id} definition={item}/>
         )
     });
 
